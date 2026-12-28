@@ -1,0 +1,41 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0e3b32"><title>Düz panel</title>
+<link rel="icon" href="https://vasivvv7.github.io/duz/icons/icon-192.png">
+<style>
+@font-face{font-family:Onest;src:url(fonts/onest-ext.woff2);font-weight:400 900;unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:swap}
+@font-face{font-family:Onest;src:url(fonts/onest-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F;font-display:swap}
+:root{--bg:#0e3b32;--deep:#0a2c25;--line:#24574c;--cream:#fbf1d9;--mut:#a9c4b8;--ink:#14221e;--sky:#7ad3f0;--or:#ff6242;--yel:#ffd23f;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--cream);font:500 16px/1.45 Onest,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+main,header{max-width:1120px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}header{padding-top:28px;display:flex;flex-wrap:wrap;align-items:end;gap:14px 24px;justify-content:space-between}
+h1{margin:0;font-weight:900;font-size:clamp(34px,8vw,54px);letter-spacing:-.04em;line-height:1;color:var(--or)}h1 b{color:var(--sky)}
+.f{display:flex;gap:6px;background:var(--deep);border-radius:16px;padding:5px}.f button{border:0;background:none;color:var(--mut);font:700 15px Onest;padding:10px 14px;border-radius:12px;min-height:44px;cursor:pointer}.f button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+h2{font-weight:900;font-size:24px;letter-spacing:-.02em;margin:38px 0 14px}
+.g{display:grid;gap:26px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+article{min-width:0;display:flex;flex-direction:column}.p{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--deep)}video{width:100%;height:100%;object-fit:cover;display:block}
+.done .p{opacity:.55}.st{position:absolute;top:12px;left:12px;background:var(--yel);color:var(--ink);font-weight:800;font-size:14px;border-radius:10px;padding:5px 10px;pointer-events:none}
+h3{font-size:20px;line-height:1.2;font-weight:800;margin:14px 0 4px;letter-spacing:-.015em;text-wrap:balance}.m{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.b>*{border:0;border-radius:14px;font:800 16px Onest;min-height:50px;padding:10px;cursor:pointer;text-align:center;text-decoration:none;display:grid;place-items:center;transition:transform .12s}.b>*:active{transform:scale(.97)}
+.dl{grid-column:1/-1;background:var(--or);color:var(--ink);font-size:18px!important;min-height:56px!important}.b .s{background:var(--line);color:var(--cream)}.b .s:hover{background:#2f6a5d}
+details{margin-top:10px;font-size:15px;color:var(--mut)}summary{cursor:pointer;padding:8px 0;font-weight:700}details p{white-space:pre-wrap;margin:0;user-select:text;overflow-wrap:anywhere;color:var(--cream)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}.e{padding:60px 0;color:var(--mut);font-size:18px}#t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--cream);color:var(--ink);font-weight:800;border-radius:14px;padding:12px 20px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center}#t.on{opacity:1;transform:translate(-50%,0)}
+footer{max-width:1120px;margin:50px auto 30px;padding-inline:16px;color:var(--mut);font-size:14px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1><b>Düz</b> panel</h1><div class="f" role="group" aria-label="Süzgəc"><button data-f="0" aria-pressed="true">Hamısı</button><button data-f="1" aria-pressed="false">Paylaşılmayan</button></div></header>
+<main id="a"><p class="e">Videolar yüklənir…</p></main><footer>Videolar 21 gün saxlanır. Bəyəndiyini vaxtında yüklə.</footer><div id="t" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),A=$('#a'),K='duz-panel-paylasilan';let L=[],only=0,done=new Set;try{done=new Set(JSON.parse(localStorage[K]||'[]'))}catch{}
+const el=(n,p={},...c)=>{const e=document.createElement(n);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...c);return e};
+const say=m=>{const t=$('#t');t.textContent=m;t.className='on';clearTimeout(say.i);say.i=setTimeout(()=>t.className='',2200)};
+const AY='yanvar fevral mart aprel may iyun iyul avqust sentyabr oktyabr noyabr dekabr'.split(' ');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const gun=s=>{const n=new Date,y=new Date(n-864e5);if(s===iso(n))return'Bu gün';if(s===iso(y))return'Dünən';const[,m,d]=s.split('-');return+d+' '+AY[m-1]};
+function draw(){const l=L.filter(v=>!only||!done.has(v.id));A.replaceChildren();if(!l.length){A.append(el('p',{className:'e'},L.length?'Hamısını paylaşmısan. Növbəti videolar sabah səhər gələcək.':'Hələ video yoxdur.'));return}
+ for(const d of[...new Set(l.map(v=>v.gun))]){const g=el('div',{className:'g'});A.append(el('h2',{},gun(d)),g);for(const v of l.filter(x=>x.gun===d)){
+  const ok=done.has(v.id),txt=v.metn+'\n\n'+v.tag,vi=el('video',{src:v.fayl,poster:v.uz,preload:'none',controls:true,playsInline:true});vi.onplay=()=>document.querySelectorAll('video').forEach(o=>o!==vi&&o.pause());
+  const dl=el('a',{className:'dl',href:v.fayl,download:'duz-'+v.id+'.mp4'},'Yüklə · '+Math.round(v.mb)+' MB');
+  const cp=el('button',{className:'s',onclick:async()=>{try{await navigator.clipboard.writeText(txt);say('Mətn kopyalandı')}catch{de.open=true;say('Mətni aşağıdan əllə seç')}}},'Mətni kopyala');
+  const mk=el('button',{className:'s',onclick:()=>{ok?done.delete(v.id):done.add(v.id);try{localStorage[K]=JSON.stringify([...done])}catch{}draw()}},ok?'Geri qaytar':'Paylaşdım');
+  const de=el('details',{},el('summary',{},'Paylaşım mətni'),el('p',{},txt));
+  g.append(el('article',{className:ok?'done':''},el('div',{className:'p'},vi,...(ok?[el('span',{className:'st'},'Paylaşılıb')]:[])),el('h3',{},v.ad),el('div',{className:'m'},'Paylaş: '+v.saat+' · '+Math.round(v.san)+' san · 1080×1920'),el('div',{className:'b'},dl,cp,mk),de))}}}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{only=+b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+fetch('videos.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{L=j;draw()}).catch(()=>A.replaceChildren(el('p',{className:'e'},'Siyahı açılmadı. İnterneti yoxla və səhifəni yenilə.')));
+</script></body></html>
