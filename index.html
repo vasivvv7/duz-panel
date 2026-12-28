@@ -35,7 +35,7 @@ function draw(){const l=L.filter(v=>!only||!done.has(v.id));A.replaceChildren();
   const cp=el('button',{className:'s',onclick:async()=>{try{await navigator.clipboard.writeText(txt);say('Mətn kopyalandı')}catch{de.open=true;say('Mətni aşağıdan əllə seç')}}},'Mətni kopyala');
   const mk=el('button',{className:'s',onclick:()=>{ok?done.delete(v.id):done.add(v.id);try{localStorage[K]=JSON.stringify([...done])}catch{}draw()}},ok?'Geri qaytar':'Paylaşdım');
   const de=el('details',{},el('summary',{},'Paylaşım mətni'),el('p',{},txt));
-  g.append(el('article',{className:ok?'done':''},el('div',{className:'p'},vi,...(ok?[el('span',{className:'st'},'Paylaşılıb')]:[])),el('h3',{},v.ad),el('div',{className:'m'},'Paylaş: '+v.saat+' · '+Math.round(v.san)+' san · 1080×1920'),el('div',{className:'b'},dl,cp,mk),de))}}}
+  g.append(el('article',{className:ok?'done':''},el('div',{className:'p'},vi,...(ok?[el('span',{className:'st'},'Paylaşılıb')]:[])),el('h3',{},v.ad),el('div',{className:'m'},(v.ilk?'Birinci bunu paylaş':'Paylaş: '+v.saat)+' · '+Math.round(v.san)+' san · 1080×1920'),el('div',{className:'b'},dl,cp,mk),de))}}}
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{only=+b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 fetch('videos.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{L=j;draw()}).catch(()=>A.replaceChildren(el('p',{className:'e'},'Siyahı açılmadı. İnterneti yoxla və səhifəni yenilə.')));
 </script></body></html>
