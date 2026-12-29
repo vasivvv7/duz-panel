@@ -56,17 +56,19 @@ const AY = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust'
 const PER = [['bugun', 'Bu gün'], ['dunen', 'Dünən'], ['7', '7 gün'], ['30', '30 gün'], ['hamisi', 'Hamısı']];
 let key = localStorage.getItem(K) || '', per = localStorage.getItem('duzstat.per') || 'bugun', run = 0, chain = Promise.resolve();
 
-/* sayğac saniyədə 4 sorğuya icazə verir, ona görə növbə ilə */
+/* Sayğac saniyədə 4 sorğuya icazə verir, brauzerin yoxlama (OPTIONS) sorğusu da sayılır: saniyədə ən çox 2 çağırış.
+   Limit aşılanda cavab brauzerə "Failed to fetch" kimi görünür, ona görə o da təkrarlanır. */
+let last = 0, shown = 0;
 const get = (p, q) => chain = chain.catch(() => {}).then(async () => {
-  for (let i = 0; i < 3; i++) {
-    const r = await fetch(API + p + '?' + new URLSearchParams(q), { headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' } });
-    await wait(270);
-    if (r.status === 429) { await wait(1100); continue; }
+  for (let i = 0; i < 4; i++) {
+    await wait(Math.max(0, last + 600 - Date.now())); last = Date.now();
+    const r = await fetch(API + p + '?' + new URLSearchParams(q), { headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' } }).catch(() => null);
+    if (!r || r.status === 429) { await wait(1200); continue; }
     if (r.status === 401 || r.status === 403) throw Object.assign(new Error('key'), { key: 1 });
     if (!r.ok) throw new Error('http ' + r.status);
     return r.json();
   }
-  throw new Error('429');
+  throw new Error('net');
 });
 const iso = d => new Date(d).toISOString().replace(/\.\d+/, '');
 const day0 = (n = 0) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return +d; };
@@ -136,12 +138,13 @@ async function show() {
     const cmp = r.prev && r.pa >= +FIRST ? await hits(r.pa, r.pb) : null; if (my !== run) return;
     const evBase = r.a < +EV && r.b > +EV ? await hits(+EV, r.b) : h; if (my !== run) return;
     const q = { start: iso(r.a), end: iso(r.b), limit: 100, include_paths: h.ids.join(',') }, more = [];
-    if (h.n) for (const p of ['toprefs', 'locations', 'systems']) { more.push(await get('stats/' + p, q)); if (my !== run) return; }
-    const [rf, lo, sy] = more, name = { bugun: 'bu gün', dunen: 'dünən', 7: 'son 7 gündə', 30: 'son 30 gündə', hamisi: 'indiyə qədər' }[per];
-    out.innerHTML = `<div class="hero"><b class="num">${h.n}</b><span>giriş ${name}</span></div><p>${compare(h.n, cmp?.n, r)}</p><p class="mut" style="margin-top:6px">Eyni adam 8 saat ərzində təkrar girsə, bir dəfə sayılır.</p>`
+    const name = { bugun: 'bu gün', dunen: 'dünən', 7: 'son 7 gündə', 30: 'son 30 gündə', hamisi: 'indiyə qədər' }[per];
+    const draw = ([rf, lo, sy] = more) => out.innerHTML = `<div class="hero"><b class="num">${h.n}</b><span>giriş ${name}</span></div><p>${compare(h.n, cmp?.n, r)}</p><p class="mut" style="margin-top:6px">Eyni adam 8 saat ərzində təkrar girsə, bir dəfə sayılır.</p>`
       + played(evBase.n, evBase.ev, r) + chart(series(h, r), r)
-      + (h.n ? `<h2>Haradan gəliblər</h2>${list(group(rf, src), h.n)}<div class="two"><div><h2>Hansı ölkədən</h2>${list(group(lo, land), h.n)}</div><div><h2>Hansı cihazla</h2>${list(group(sy, sys), h.n)}</div></div>` : '');
-    $('#at').textContent = 'Yeniləndi: ' + new Date().toLocaleTimeString('az', { hour: '2-digit', minute: '2-digit' }) + '. Yeni girişlər bir dəqiqəyə qədər gecikə bilər.';
+      + (h.n && !sy ? '<p class="mut" style="margin-top:44px">Mənbə, ölkə və cihazlar yüklənir…</p>' : h.n ? `<h2>Haradan gəliblər</h2>${list(group(rf, src), h.n)}<div class="two"><div><h2>Hansı ölkədən</h2>${list(group(lo, land), h.n)}</div><div><h2>Hansı cihazla</h2>${list(group(sy, sys), h.n)}</div></div>` : '');
+    draw(); out.classList.remove('load');
+    if (h.n) { for (const p of ['toprefs', 'locations', 'systems']) { more.push(await get('stats/' + p, q)); if (my !== run) return; } draw(); }
+    shown = Date.now(); $('#at').textContent = 'Yeniləndi: ' + new Date().toLocaleTimeString('az', { hour: '2-digit', minute: '2-digit' }) + '. Yeni girişlər bir dəqiqəyə qədər gecikə bilər.';
   } catch (e) {
     if (my !== run) return;
     if (e.key) { gate('Açar işləmir. Yeni açar yarat və "Read statistics" işarəsini qoyduğuna bax.'); return; }
@@ -162,7 +165,7 @@ $('#re').onclick = show; $('#out2').onclick = () => { localStorage.removeItem(K)
 $('#skip').checked = localStorage.getItem('skipgc') === 't'; $('#skip').onchange = e => e.target.checked ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc');
 const tip = e => { const b = e.target.closest?.('.bars button'), t = $('.tip'); if (!t) return; if (!b) { t.hidden = true; return; } t.textContent = b.dataset.t; t.hidden = false; const w = t.parentNode.clientWidth, x = b.offsetLeft + b.offsetWidth / 2, hw = t.offsetWidth / 2; t.style.left = Math.max(hw, Math.min(w - hw, x)) + 'px'; };
 for (const n of ['pointermove', 'focusin', 'click']) document.addEventListener(n, tip);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && key && !$('#dash').hidden) show(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - shown > 6e4 && key && !$('#dash').hidden) show(); });
 key ? open() : gate();
 })();
 </script></body></html>
