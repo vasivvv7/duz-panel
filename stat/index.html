@@ -1,0 +1,168 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0e3b32"><title>Düz statistika</title>
+<link rel="icon" href="../../duz/icons/icon-192.png?2"><link rel="apple-touch-icon" href="../../duz/icons/apple-touch-icon-2.png">
+<style>
+@font-face{font-family:Onest;src:url(../fonts/onest-ext.woff2);font-weight:400 900;unicode-range:U+0100-02BA,U+1E00-1E9F;font-display:swap}
+@font-face{font-family:Onest;src:url(../fonts/onest-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F;font-display:swap}
+:root{--bg:#0e3b32;--deep:#0a2c25;--line:#24574c;--cream:#fbf1d9;--mut:#a9c4b8;--ink:#14221e;--sky:#7ad3f0;--or:#ff6242;--yel:#ffd23f;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--cream);font:500 16px/1.45 Onest,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px max(16px,env(safe-area-inset-left)) calc(56px + env(safe-area-inset-bottom))}
+h1{margin:0;font-weight:900;font-size:32px;letter-spacing:-.035em;line-height:1.05}
+h2{margin:44px 0 4px;font-weight:900;font-size:23px;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+p{margin:0}.mut{color:var(--mut);font-size:15px;max-width:62ch}.num{font-variant-numeric:tabular-nums}
+button,input,.btn{font:800 16px Onest,system-ui,sans-serif;min-height:46px;border-radius:14px;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--yel);color:var(--ink);padding:0 20px;cursor:pointer;text-decoration:none}
+.btn.q{background:none;color:var(--cream);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tabs{display:flex;gap:4px;background:var(--deep);border-radius:16px;padding:5px;margin:18px 0 30px;overflow-x:auto}
+.tabs button{flex:1 0 auto;background:none;color:var(--mut);font-weight:700;font-size:clamp(13.5px,3.8vw,15px);padding:0 clamp(6px,2vw,13px);cursor:pointer;min-height:44px}.tabs button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px}.hero b{font-weight:900;font-size:clamp(72px,22vw,116px);line-height:.95;letter-spacing:-.05em}.hero span{font-weight:800;font-size:22px}
+.hero+p{font-size:18px;margin-top:8px}
+.rows{list-style:none;margin:14px 0 0;padding:0}.rows li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:9px 0}
+.rows .l{font-weight:700;overflow-wrap:anywhere}.rows .v{font-weight:800;font-variant-numeric:tabular-nums}.rows .v i{font-style:normal;font-weight:500;color:var(--mut);margin-left:7px}
+.rows .t{grid-column:1/-1;height:12px;background:var(--deep);border-radius:4px}.rows .t s{display:block;height:100%;background:var(--sky);border-radius:0 4px 4px 0;min-width:2px}
+.facts{margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 20px}.facts div{border-top:1.5px solid var(--line);padding-top:10px}.facts dt{color:var(--mut);font-size:15px}.facts dd{margin:0;font-weight:900;font-size:34px;letter-spacing:-.03em;line-height:1.15}
+.ch{position:relative;margin-top:16px}.bars{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1.5px solid var(--line)}
+.bars button{flex:1 1 0;min-width:0;height:100%;padding:0;border-radius:0;background:none;display:flex;align-items:flex-end;justify-content:center;cursor:default}
+.bars s{display:block;width:100%;max-width:30px;background:var(--sky);border-radius:4px 4px 0 0}.bars button:hover s,.bars button:focus-visible s{background:var(--cream)}
+.ax{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.tip{position:absolute;top:-6px;transform:translateX(-50%);background:var(--cream);color:var(--ink);border-radius:10px;padding:5px 10px;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none}
+details{margin-top:10px;color:var(--mut);font-size:15px}summary{cursor:pointer;padding:8px 0}table{border-collapse:collapse;width:100%;max-width:360px}td,th{text-align:left;padding:4px 0;border-top:1px solid var(--line);font-weight:500}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 44px}
+.foot{margin-top:52px;border-top:1.5px solid var(--line);padding-top:20px;display:grid;gap:16px}.sw{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.sw input{width:24px;height:24px;min-height:0;accent-color:var(--yel);flex:none;margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}ol{padding-left:22px;margin:18px 0}li{margin:0}ol li{padding:5px 0}a{color:var(--sky)}
+#key{width:100%;background:var(--deep);color:var(--cream);border:1.5px solid var(--line);padding:0 14px;margin:6px 0 12px;font-weight:600}label.k{font-weight:800}
+.err{background:var(--or);color:var(--ink);font-weight:700;border-radius:12px;padding:10px 14px;margin:14px 0}.load{opacity:.45;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>Düz statistika</h1>
+<section id="gate" hidden>
+<p style="margin-top:14px;font-size:18px">Rəqəmləri yalnız sən görəsən deyə, panel bir dəfə açar istəyir.</p>
+<ol><li><a href="https://mis.goatcounter.com/user/api" target="_blank" rel="noopener">Sayğacın açar səhifəsini aç</a> və hesabına gir.</li><li>"Name" yerinə <b>panel</b> yaz, yalnız <b>Read statistics</b> işarəsini qoy.</li><li>"Add new" bas, çıxan uzun açarı kopyala.</li><li>Bura yapışdır.</li></ol>
+<form id="f"><label class="k" for="key">Açar</label><input id="key" type="password" autocomplete="off" spellcheck="false" required><p class="err" id="ge" role="alert" hidden></p><button class="btn">Paneli aç</button></form>
+<p class="mut" style="margin-top:16px">Açar yalnız bu cihazda saxlanır və yalnız sayğaca göndərilir. Onunla heç nəyi dəyişmək və ya silmək olmur.</p>
+</section>
+<section id="dash" hidden>
+<div class="tabs" role="group" aria-label="Müddət"></div><p class="err" id="de" role="alert" hidden></p><div id="out" aria-live="polite"></div>
+<div class="foot"><label class="sw"><input type="checkbox" id="skip"><span><b>Bu cihazdan girişlərimi sayma</b><br><span class="mut">Öz girişlərin rəqəmi şişirtməsin. Bu brauzerdə oyuna girsən, sayılmayacaq.</span></span></label>
+<div class="acts"><button class="btn" id="re">Yenilə</button><button class="btn q" id="out2">Açarı bu cihazdan sil</button></div><p class="mut" id="at"></p></div>
+</section></main>
+<script>
+(() => {
+const API = 'https://mis.goatcounter.com/api/v0/', $ = s => document.querySelector(s), K = 'duzstat.key';
+const EV = new Date('2026-12-29T19:00:00+04:00'), FIRST = new Date('2026-12-28T00:00:00+04:00'), H = 36e5, D = 24 * H;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), wait = ms => new Promise(r => setTimeout(r, ms));
+const AY = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
+const PER = [['bugun', 'Bu gün'], ['dunen', 'Dünən'], ['7', '7 gün'], ['30', '30 gün'], ['hamisi', 'Hamısı']];
+let key = localStorage.getItem(K) || '', per = localStorage.getItem('duzstat.per') || 'bugun', run = 0, chain = Promise.resolve();
+
+/* sayğac saniyədə 4 sorğuya icazə verir, ona görə növbə ilə */
+const get = (p, q) => chain = chain.catch(() => {}).then(async () => {
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(API + p + '?' + new URLSearchParams(q), { headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' } });
+    await wait(270);
+    if (r.status === 429) { await wait(1100); continue; }
+    if (r.status === 401 || r.status === 403) throw Object.assign(new Error('key'), { key: 1 });
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }
+  throw new Error('429');
+});
+const iso = d => new Date(d).toISOString().replace(/\.\d+/, '');
+const day0 = (n = 0) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return +d; };
+const nextHour = () => Math.ceil(Date.now() / H) * H;
+function range() {
+  const end = nextHour();
+  if (per === 'dunen') return { a: day0(-1), b: day0(), pa: day0(-2), pb: day0(-1), hourly: 1, prev: 'ondan əvvəlki gündən' };
+  if (per === '7' || per === '30') { const n = +per, a = day0(1 - n); return { a, b: end, pa: a - n * D, pb: end - n * D, prev: 'əvvəlki ' + n + ' gündən' }; }
+  if (per === 'hamisi') return { a: +FIRST, b: end };
+  return { a: day0(), b: end, pa: day0(-1), pb: end - D, hourly: 1, prev: 'dünən bu vaxta qədər olandan' };
+}
+const isDuz = p => /^\/duz\/?$/.test(p);
+async function hits(a, b) {
+  const j = await get('stats/hits', { start: iso(a), end: iso(b), limit: 100 }), o = { n: 0, ev: {}, ids: [], stats: [] };
+  for (const h of j.hits || []) {
+    if (isDuz(h.path)) { o.n += h.count; o.ids.push(h.path_id); o.stats.push(...(h.stats || [])); }
+    else if (/^duz-/.test(h.path)) o.ev[h.path.slice(4)] = (o.ev[h.path.slice(4)] || 0) + h.count;
+  }
+  return o;
+}
+const src = n => { const s = String(n || '').toLowerCase(); return !s || s === '(unknown)' ? 'Birbaşa link və ya bilinmir' : /instagram|^ig$/.test(s) ? 'Instagram' : /facebook|^fb/.test(s) ? 'Facebook' : /tiktok/.test(s) ? 'TikTok' : /whatsapp|wa\.me/.test(s) ? 'WhatsApp' : /^t\.me|telegram/.test(s) ? 'Telegram' : /google/.test(s) ? 'Google axtarışı' : /youtu/.test(s) ? 'YouTube' : s === 'ad' ? 'Reklam' : /vasivvv7\.github/.test(s) ? 'Öz saytların' : n; };
+const sys = n => ({ iOS: 'iPhone və iPad', Windows: 'Windows kompüter', macOS: 'Mac', '': 'Bilinmir', '(unknown)': 'Bilinmir' })[n] ?? n;
+// brauzerlərin çoxunda ölkələrin azərbaycanca adı yoxdur
+const AZ = { AZ: 'Azərbaycan', TR: 'Türkiyə', RU: 'Rusiya', GE: 'Gürcüstan', IR: 'İran', UA: 'Ukrayna', KZ: 'Qazaxıstan', UZ: 'Özbəkistan', TM: 'Türkmənistan', KG: 'Qırğızıstan', BY: 'Belarus', DE: 'Almaniya', NL: 'Niderland', CZ: 'Çexiya', PL: 'Polşa', FR: 'Fransa', GB: 'Böyük Britaniya', IT: 'İtaliya', ES: 'İspaniya', SE: 'İsveç', NO: 'Norveç', FI: 'Finlandiya', AT: 'Avstriya', CH: 'İsveçrə', BE: 'Belçika', HU: 'Macarıstan', RO: 'Rumıniya', BG: 'Bolqarıstan', LT: 'Litva', LV: 'Latviya', EE: 'Estoniya', US: 'ABŞ', CA: 'Kanada', AE: 'BƏƏ', SA: 'Səudiyyə Ərəbistanı', IL: 'İsrail', CN: 'Çin', JP: 'Yaponiya', KR: 'Cənubi Koreya', IN: 'Hindistan', IE: 'İrlandiya', PT: 'Portuqaliya', GR: 'Yunanıstan', RS: 'Serbiya', MD: 'Moldova', IQ: 'İraq', SG: 'Sinqapur', AU: 'Avstraliya' };
+const EN = {}; try { const en = new Intl.DisplayNames(['en'], { type: 'region' }); for (let i = 65; i < 91; i++) for (let j = 65; j < 91; j++) { const c = String.fromCharCode(i, j), n = en.of(c); if (n !== c) EN[n] ||= c; } Object.assign(EN, { Turkey: 'TR', 'Türkiye': 'TR', 'Czech Republic': 'CZ', Czechia: 'CZ' }); } catch {}
+const land = (n, id) => AZ[/^[A-Z]{2}$/.test(id || '') ? id : EN[n]] || (n && n !== '(unknown)' ? n : 'Bilinmir');
+const group = (j, f) => { const m = new Map(); for (const s of j?.stats || []) { const n = f(s.name, s.id); m.set(n, (m.get(n) || 0) + s.count); } return [...m].sort((a, b) => b[1] - a[1]); };
+const pct = (n, t) => t ? Math.round(n / t * 100) : 0;
+function list(rows, total, max = 6) {
+  if (!rows.length) return '<p class="mut" style="margin-top:12px">Bu müddətdə məlumat yoxdur.</p>';
+  if (rows.length > max) rows = [...rows.slice(0, max - 1), ['Qalanları', rows.slice(max - 1).reduce((a, r) => a + r[1], 0)]];
+  return `<ul class="rows">${rows.map(([l, n]) => `<li><span class="l">${esc(l)}</span><span class="v">${n}<i>${n && pct(n, total) < 1 ? "1%-dən az" : pct(n, total) + "%"}</i></span><span class="t"><s style="width:${Math.min(100, n / Math.max(1, total) * 100)}%"></s></span></li>`).join('')}</ul>`;
+}
+const pad = n => String(n).padStart(2, '0'), dstr = d => d.getDate() + ' ' + AY[d.getMonth()];
+function series(h, r) {
+  const by = {}; for (const s of h.stats) { const k = s.day.slice(0, 10), o = by[k] ||= { d: 0, h: Array(24).fill(0) }; o.d += s.daily || (s.hourly || []).reduce((a, b) => a + b, 0); (s.hourly || []).forEach((v, i) => o.h[i] += v); }
+  const k = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  if (r.hourly) { const o = by[k(new Date(r.a))], n = per === 'bugun' ? new Date().getHours() + 1 : 24; return Array.from({ length: n }, (_, i) => [pad(i) + ':00', o ? o.h[i] : 0]); }
+  const out = []; for (let d = new Date(r.a); d < r.b; d.setDate(d.getDate() + 1)) out.push([dstr(d), by[k(d)]?.d || 0]); return out;
+}
+function chart(rows, r) {
+  const m = Math.max(...rows.map(x => x[1])), best = rows.find(x => x[1] === m); if (!m) return '';
+  const unit = r.hourly ? 'saat ' : '';
+  return `<h2>${r.hourly ? 'Hansı saatda girirlər' : 'Hansı gün girirlər'}</h2><p class="mut">Ən çox: ${unit}${esc(best[0])}, ${m} giriş.</p>
+  <div class="ch"><div class="bars">${rows.map(([l, n]) => `<button data-t="${esc(l)}: ${n} giriş" aria-label="${esc(l)}: ${n} giriş"><s style="height:${n / m * 100}%"></s></button>`).join('')}</div><div class="tip" hidden></div><div class="ax"><span>${esc(rows[0][0])}</span>${rows.length > 4 ? `<span>${esc(rows[rows.length >> 1][0])}</span>` : ''}${rows.length > 1 ? `<span>${esc(rows.at(-1)[0])}</span>` : ''}</div></div>
+  <details><summary>Rəqəmlərlə göstər</summary><table><tr><th>${r.hourly ? 'Saat' : 'Gün'}</th><th>Giriş</th></tr>${rows.filter(x => x[1]).map(x => `<tr><td>${esc(x[0])}</td><td>${x[1]}</td></tr>`).join('')}</table></details>`;
+}
+function compare(n, p, r) {
+  if (!r.prev) return '28 dekabr 2026-dan, sayğac qoşulandan bəri.';
+  if (r.pa < +FIRST || !p) return 'Müqayisə üçün hələ kifayət qədər məlumat yoxdur.';
+  const d = n - p; return d === 0 ? `Bu, ${r.prev} nə çoxdur, nə az.` : `Bu, ${r.prev} ${Math.abs(d)} ${d > 0 ? 'çoxdur' : 'azdır'} (${p} idi).`;
+}
+function played(n, e, r) {
+  const part = r.a < +EV, when = part ? '<p class="mut">Bu bölmə 29 dekabr 2026, saat 19:00-dan sayılır.</p>' : '';
+  if (r.b <= +EV) return `<h2>Oynayırlar, yoxsa baxıb çıxırlar?</h2><p class="mut">Bu, 29 dekabr 2026, saat 19:00-dan sayılır. Bu müddət üçün məlumat yoxdur.</p>`;
+  const base = Math.max(n, e.oynadi || 0), g = (e['oyun-bir'] || 0) + (e['oyun-onlayn'] || 0), oy = e.oynadi || 0;
+  return `<h2>Oynayırlar, yoxsa baxıb çıxırlar?</h2><p style="margin-top:4px">${base ? `Girən ${base} nəfərdən ${oy} nəfər oynayıb${base > oy ? `, ${base - oy} nəfər oynamadan çıxıb` : ''}.` : 'Hələ giriş yoxdur.'}</p>${when}
+  ${base ? list([['Oyuna girdi', base], ['Oynamağa başladı', oy], ['5 dəqiqədən çox qaldı', e['qaldi-5'] || 0], ['15 dəqiqədən çox qaldı', e['qaldi-15'] || 0], ['Yarım saatdan çox qaldı', e['qaldi-30'] || 0]], base) : ''}
+  <h2>Neçə oyun oynanılıb</h2><dl class="facts">${[['Cəmi başlanan oyun', g], ['Bir telefonda', e['oyun-bir'] || 0], ['Onlayn', e['oyun-onlayn'] || 0], ['Açılan onlayn otaq', e.otaq || 0], ['18+ ilə oynanılan', e['oyun-18'] || 0], ['Nəticəyə baxılan', e.bitdi || 0]].map(([l, v]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+async function show() {
+  const my = ++run, r = range(), out = $('#out'); out.classList.add('load'); $('#de').hidden = true;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === per));
+  if (!out.innerHTML) out.innerHTML = '<p class="mut">Yüklənir…</p>';
+  try {
+    const h = await hits(r.a, r.b); if (my !== run) return;
+    const cmp = r.prev && r.pa >= +FIRST ? await hits(r.pa, r.pb) : null; if (my !== run) return;
+    const evBase = r.a < +EV && r.b > +EV ? await hits(+EV, r.b) : h; if (my !== run) return;
+    const q = { start: iso(r.a), end: iso(r.b), limit: 100, include_paths: h.ids.join(',') }, more = [];
+    if (h.n) for (const p of ['toprefs', 'locations', 'systems']) { more.push(await get('stats/' + p, q)); if (my !== run) return; }
+    const [rf, lo, sy] = more, name = { bugun: 'bu gün', dunen: 'dünən', 7: 'son 7 gündə', 30: 'son 30 gündə', hamisi: 'indiyə qədər' }[per];
+    out.innerHTML = `<div class="hero"><b class="num">${h.n}</b><span>giriş ${name}</span></div><p>${compare(h.n, cmp?.n, r)}</p><p class="mut" style="margin-top:6px">Eyni adam 8 saat ərzində təkrar girsə, bir dəfə sayılır.</p>`
+      + played(evBase.n, evBase.ev, r) + chart(series(h, r), r)
+      + (h.n ? `<h2>Haradan gəliblər</h2>${list(group(rf, src), h.n)}<div class="two"><div><h2>Hansı ölkədən</h2>${list(group(lo, land), h.n)}</div><div><h2>Hansı cihazla</h2>${list(group(sy, sys), h.n)}</div></div>` : '');
+    $('#at').textContent = 'Yeniləndi: ' + new Date().toLocaleTimeString('az', { hour: '2-digit', minute: '2-digit' }) + '. Yeni girişlər bir dəqiqəyə qədər gecikə bilər.';
+  } catch (e) {
+    if (my !== run) return;
+    if (e.key) { gate('Açar işləmir. Yeni açar yarat və "Read statistics" işarəsini qoyduğuna bax.'); return; }
+    if (/Yüklənir/.test(out.textContent)) out.innerHTML = ''; $('#de').textContent = 'Rəqəmlər yüklənmədi. İnterneti yoxla və "Yenilə" bas.'; $('#de').hidden = false;
+  } finally { if (my === run) out.classList.remove('load'); }
+}
+function gate(msg) { $('#dash').hidden = true; $('#gate').hidden = false; $('#ge').hidden = !msg; $('#ge').textContent = msg || ''; }
+function open() { $('#gate').hidden = true; $('#dash').hidden = false; $('#out').innerHTML = ''; show(); }
+$('.tabs').innerHTML = PER.map(([p, l]) => `<button data-p="${p}">${l}</button>`).join('');
+$('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) { per = b.dataset.p; localStorage.setItem('duzstat.per', per); show(); } };
+$('#f').onsubmit = async e => {
+  e.preventDefault(); const b = e.target.querySelector('button'), old = key; key = $('#key').value.trim(); b.disabled = true; $('#ge').hidden = true;
+  try { await get('stats/total', { start: iso(day0()), end: iso(nextHour()) }); localStorage.setItem(K, key); $('#key').value = ''; open(); }
+  catch (x) { key = old; gate(x.key ? 'Bu açar işləmir. Tam kopyalandığına və "Read statistics" işarəsinin qoyulduğuna bax.' : 'Sayğaca qoşulmaq olmadı. İnterneti yoxla.'); }
+  b.disabled = false;
+};
+$('#re').onclick = show; $('#out2').onclick = () => { localStorage.removeItem(K); key = ''; run++; $('#out').innerHTML = ''; gate(); };
+$('#skip').checked = localStorage.getItem('skipgc') === 't'; $('#skip').onchange = e => e.target.checked ? localStorage.setItem('skipgc', 't') : localStorage.removeItem('skipgc');
+const tip = e => { const b = e.target.closest?.('.bars button'), t = $('.tip'); if (!t) return; if (!b) { t.hidden = true; return; } t.textContent = b.dataset.t; t.hidden = false; const w = t.parentNode.clientWidth, x = b.offsetLeft + b.offsetWidth / 2, hw = t.offsetWidth / 2; t.style.left = Math.max(hw, Math.min(w - hw, x)) + 'px'; };
+for (const n of ['pointermove', 'focusin', 'click']) document.addEventListener(n, tip);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && key && !$('#dash').hidden) show(); });
+key ? open() : gate();
+})();
+</script></body></html>
